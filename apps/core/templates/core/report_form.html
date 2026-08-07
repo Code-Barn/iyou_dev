@@ -1,0 +1,25 @@
+{% extends "core/base.html" %}
+
+{% block title %}Submit Report · iyou.dev{% endblock %}
+
+{% block content %}
+  <div class="surface" style="max-width:720px;">
+    <h1>Submit Report</h1>
+    <p class="muted">Authenticated as <code>{{ user.username }}</code></p>
+
+    {% if form.errors %}
+      <ul class="errorlist">
+        {% for field in form %}
+          {% for error in field.errors %}<li>{{ field.label }}: {{ error }}</li>{% endfor %}
+        {% endfor %}
+        {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-primary" style="margin-top:20px;">Submit Report</button>
+    </form>
+  </div>
+{% endblock %}

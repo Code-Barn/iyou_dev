@@ -1,0 +1,93 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}iyou.dev{% endblock %}</title>
+  <style>
+    :root {
+      --onyx: #0B0F19;
+      --slate: #131826;
+      --slate-2: #1A2133;
+      --line: #232C42;
+      --text: #E6EDF7;
+      --muted: #8B96AC;
+      --cyan: #22D3EE;
+      --sky: #38BDF8;
+      --green: #34D399;
+      --red: #FB7185;
+      --amber: #FBBF24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--onyx);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      line-height: 1.6;
+    }
+    a { color: var(--sky); text-decoration: none; }
+    a:hover { color: var(--cyan); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .page { padding: 32px 0 64px; }
+    .surface {
+      background: var(--slate);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .muted { color: var(--muted); }
+    .accent { color: var(--cyan); }
+    .pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--sky);
+      background: transparent;
+      color: var(--sky);
+      cursor: pointer;
+      font: inherit;
+    }
+    .btn:hover { background: var(--sky); color: var(--onyx); }
+    .btn-primary { background: var(--sky); color: var(--onyx); border-color: var(--sky); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+    label { display: block; margin: 16px 0 6px; color: var(--muted); }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--onyx);
+      color: var(--text);
+      font: inherit;
+    }
+    textarea { resize: vertical; }
+    .errorlist { color: var(--red); padding: 0; list-style: none; margin: 6px 0 0; }
+    code, pre {
+      background: var(--onyx);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 2px 6px;
+    }
+    pre { padding: 14px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  {% include "core/includes/_ecosystem_bar.html" %}
+  {% include "core/includes/_standard_header.html" %}
+  <main class="wrap page">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

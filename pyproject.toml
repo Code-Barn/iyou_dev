@@ -1,17 +1,36 @@
 [project]
 name = "iyou-dev"
 version = "0.1.0"
-description = "Add your description here"
+description = "Ecosystem Developer Portal & Diagnostic Engine (dev.iyou.me)"
 readme = "README.md"
 authors = [
     { name = "dcbyers13", email = "dcbyers13@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "django>=5.2,<6.1",
+    "django-environ>=0.11.0",
+    "mozilla-django-oidc>=4.0.0",
+    "whitenoise>=6.6.0",
+]
 
-[project.scripts]
-iyou-dev = "iyou_dev:main"
+[dependency-groups]
+dev = [
+    "ruff>=0.9.0",
+]
 
 [build-system]
 requires = ["uv_build>=0.12.2,<0.13.0"]
 build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["config", "apps"]

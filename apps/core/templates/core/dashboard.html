@@ -1,0 +1,56 @@
+{% extends "core/base.html" %}
+
+{% block title %}Dashboard · iyou.dev{% endblock %}
+
+{% block content %}
+  <h1>Developer Portal HUD</h1>
+  <p class="muted">Beta diagnostics and protocol feedback across the Omni-Social Stack.</p>
+
+  <div class="surface">
+    <h2>Submit</h2>
+    <p class="muted">Found a bug or want a feature? File a report against any satellite app.</p>
+    {% for slug, label in app_choices %}
+      <a class="btn" href="{% url 'report_create' %}" style="margin:4px;">{{ label }}</a>
+    {% endfor %}
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+    <div class="surface">
+      <h2>Breakdown by App</h2>
+      {% if app_breakdown %}
+        <table>
+          <tr><th>App</th><th>Reports</th></tr>
+          {% for row in app_breakdown %}
+            <tr>
+              <td><a href="{% url 'dashboard' %}">{{ row.app_slug }}</a></td>
+              <td>{{ row.count }}</td>
+            </tr>
+          {% endfor %}
+        </table>
+      {% else %}
+        <p class="muted">No reports yet.</p>
+      {% endif %}
+    </div>
+
+    <div class="surface">
+      <h2>Recent Reports</h2>
+      {% if recent_reports %}
+        <table>
+          <tr><th>App</th><th>Title</th><th>Severity</th><th>Status</th></tr>
+          {% for report in recent_reports %}
+            <tr>
+              <td><span class="pill">{{ report.app_slug }}</span></td>
+              <td><a href="{% url 'report_detail' report.pk %}">{{ report.title }}</a></td>
+              <td>{{ report.severity }}</td>
+              <td>{{ report.status }}</td>
+            </tr>
+          {% endfor %}
+        </table>
+      {% else %}
+        <p class="muted">No reports yet.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <p class="muted">{{ total_reports }} total reports · API: <code>POST /api/v1/reports/submit/</code></p>
+{% endblock %}
